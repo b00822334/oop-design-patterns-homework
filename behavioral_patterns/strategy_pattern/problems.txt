@@ -1,0 +1,5 @@
+1. The code uses a long if/elif chain to handle report formats.
+2. Adding a new format requires modifying existing code, which violates the Open/Closed Principle.
+3. Report generation and file saving logic are tightly coupled.
+4. Each format is harder to test independently because everything is inside one class.
+5. It is difficult to switch formats dynamically in a clean way.

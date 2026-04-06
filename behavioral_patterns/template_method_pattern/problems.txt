@@ -1,0 +1,5 @@
+1. The validation logic is repeated in multiple pipeline classes.
+2. The cleanup logic is repeated in every pipeline.
+3. The workflow order is duplicated across all pipeline classes.
+4. If a common step changes, every pipeline class must be modified.
+5. It is hard to guarantee consistent behavior across all pipelines.

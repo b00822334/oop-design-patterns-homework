@@ -1,0 +1,50 @@
+ReportFormatStrategy
+---------------------------------
++ generate(data: list[dict]) -> str
++ get_file_extension() -> str
+
+
+PDFFormatStrategy
+---------------------------------
++ generate(data: list[dict]) -> str
++ get_file_extension() -> str
+
+ExcelFormatStrategy
+---------------------------------
++ generate(data: list[dict]) -> str
++ get_file_extension() -> str
+
+CSVFormatStrategy
+---------------------------------
++ generate(data: list[dict]) -> str
++ get_file_extension() -> str
+
+JSONFormatStrategy
+---------------------------------
++ generate(data: list[dict]) -> str
++ get_file_extension() -> str
+
+HTMLFormatStrategy
+---------------------------------
++ generate(data: list[dict]) -> str
++ get_file_extension() -> str
+
+
+ReportGenerator
+---------------------------------
+- data: list[dict]
+- strategy: ReportFormatStrategy
++ __init__(data: list[dict], strategy: ReportFormatStrategy = None)
++ set_strategy(strategy: ReportFormatStrategy) -> None
++ generate_report() -> str
++ save_report(filename: str) -> None
+
+
+Relationships
+---------------------------------
+PDFFormatStrategy --> ReportFormatStrategy
+ExcelFormatStrategy --> ReportFormatStrategy
+CSVFormatStrategy --> ReportFormatStrategy
+JSONFormatStrategy --> ReportFormatStrategy
+HTMLFormatStrategy --> ReportFormatStrategy
+ReportGenerator --> ReportFormatStrategy

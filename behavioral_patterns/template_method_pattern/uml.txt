@@ -1,0 +1,54 @@
+DataPipeline <<abstract>>
+---------------------------------
+- source: str
+- data: list[dict]
++ __init__(source: str)
++ run() -> str
++ connect() -> None
++ extract() -> None
++ transform() -> None
++ validate() -> None
++ load() -> None
++ cleanup() -> None
++ get_pipeline_name() -> str
+
+
+CSVPipeline
+---------------------------------
++ connect() -> None
++ extract() -> None
++ transform() -> None
++ validate() -> None
++ get_pipeline_name() -> str
+
+APIPipeline
+---------------------------------
++ connect() -> None
++ extract() -> None
++ transform() -> None
++ validate() -> None
++ get_pipeline_name() -> str
+
+DatabasePipeline
+---------------------------------
++ connect() -> None
++ extract() -> None
++ transform() -> None
++ validate() -> None
++ get_pipeline_name() -> str
+
+XMLPipeline
+---------------------------------
++ connect() -> None
++ extract() -> None
++ transform() -> None
++ validate() -> None
++ get_pipeline_name() -> str
+
+
+Relationships
+---------------------------------
+CSVPipeline --> DataPipeline
+APIPipeline --> DataPipeline
+DatabasePipeline --> DataPipeline
+XMLPipeline --> DataPipeline
