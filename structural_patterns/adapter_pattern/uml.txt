@@ -1,0 +1,27 @@
+ReportGeneratorInterface
+---------------------------------
++ generate(data: dict) -> str
+
+
+LegacyReportGenerator
+---------------------------------
++ generate_report(data: dict) -> str
+
+
+LegacyReportAdapter
+---------------------------------
+- legacy_generator: LegacyReportGenerator
++ __init__(legacy_generator: LegacyReportGenerator)
++ generate(data: dict) -> str
+
+
+AnalyticsDashboard
+---------------------------------
++ display(json_data: str) -> None
+
+
+Relationships
+---------------------------------
+LegacyReportAdapter --> ReportGeneratorInterface
+LegacyReportAdapter --> LegacyReportGenerator
+AnalyticsDashboard --> ReportGeneratorInterface

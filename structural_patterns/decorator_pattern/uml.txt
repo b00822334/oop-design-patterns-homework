@@ -1,0 +1,58 @@
+OrderComponent
+---------------------------------
++ get_cost() -> float
++ get_description() -> str
+
+
+BaseOrder
+---------------------------------
+- base_price: float
++ get_cost() -> float
++ get_description() -> str
+
+
+OrderDecorator
+---------------------------------
+- order: OrderComponent
++ __init__(order: OrderComponent)
++ get_cost() -> float
++ get_description() -> str
+
+
+ExpressShippingDecorator
+---------------------------------
++ get_cost() -> float
++ get_description() -> str
+
+InsuranceDecorator
+---------------------------------
++ get_cost() -> float
++ get_description() -> str
+
+GiftWrapDecorator
+---------------------------------
++ get_cost() -> float
++ get_description() -> str
+
+DiscountDecorator
+---------------------------------
+- percent: float
++ __init__(order: OrderComponent, percent: float)
++ get_cost() -> float
++ get_description() -> str
+
+PremiumMemberDecorator
+---------------------------------
++ get_cost() -> float
++ get_description() -> str
+
+
+Relationships
+---------------------------------
+BaseOrder --> OrderComponent
+OrderDecorator --> OrderComponent
+ExpressShippingDecorator --> OrderDecorator
+InsuranceDecorator --> OrderDecorator
+GiftWrapDecorator --> OrderDecorator
+DiscountDecorator --> OrderDecorator
+PremiumMemberDecorator --> OrderDecorator
