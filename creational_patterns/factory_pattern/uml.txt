@@ -1,0 +1,34 @@
+PaymentProcessor <<abstract>>
+---------------------------------
++ validate(details: dict) -> bool
++ process(amount: float, details: dict) -> dict
+
+
+CreditCardProcessor
+---------------------------------
++ validate(details: dict) -> bool
++ process(amount: float, details: dict) -> dict
+
+BankTransferProcessor
+---------------------------------
++ validate(details: dict) -> bool
++ process(amount: float, details: dict) -> dict
+
+PayPalProcessor
+---------------------------------
++ validate(details: dict) -> bool
++ process(amount: float, details: dict) -> dict
+
+
+PaymentFactory
+---------------------------------
+- processors: dict
++ get_processor(payment_type: str) -> PaymentProcessor
+
+
+Relationships
+---------------------------------
+CreditCardProcessor --> PaymentProcessor
+BankTransferProcessor --> PaymentProcessor
+PayPalProcessor --> PaymentProcessor
+PaymentFactory --> PaymentProcessor
