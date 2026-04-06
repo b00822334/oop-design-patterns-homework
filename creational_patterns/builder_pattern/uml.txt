@@ -1,0 +1,49 @@
+Employee
+---------------------------------
+- first_name: str
+- last_name: str
+- email: str
+- department: str
+- position: str
+- salary: float
+- start_date: str
+- manager_id: int
+- phone: str
+- address: str
+- emergency_contact: str
+- has_parking: bool
+- has_laptop: bool
+- has_vpn_access: bool
+- has_admin_rights: bool
+- office_location: str
+- contract_type: str
+
+
+EmployeeBuilder
+---------------------------------
+- employee: Employee
++ with_name(first_name: str, last_name: str) -> EmployeeBuilder
++ with_email(email: str) -> EmployeeBuilder
++ with_job(department: str, position: str, salary: float) -> EmployeeBuilder
++ with_start_date(start_date: str) -> EmployeeBuilder
++ with_manager(manager_id: int) -> EmployeeBuilder
++ with_phone(phone: str) -> EmployeeBuilder
++ with_address(address: str) -> EmployeeBuilder
++ with_emergency_contact(emergency_contact: str) -> EmployeeBuilder
++ with_equipment(laptop: bool, parking: bool) -> EmployeeBuilder
++ with_access(vpn: bool, admin: bool) -> EmployeeBuilder
++ with_office_location(office_location: str) -> EmployeeBuilder
++ with_contract_type(contract_type: str) -> EmployeeBuilder
++ build() -> Employee
+
+
+DeveloperBuilder
+---------------------------------
++ __init__(first_name: str, last_name: str, email: str)
++ build() -> Employee
+
+
+Relationships
+---------------------------------
+EmployeeBuilder --> Employee
+DeveloperBuilder --> EmployeeBuilder
