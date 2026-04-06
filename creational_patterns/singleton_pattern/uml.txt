@@ -1,0 +1,16 @@
+ConfigManager
+---------------------------------
+- _instance: ConfigManager
+- _config: dict
++ __new__() -> ConfigManager
++ _load_config() -> None
++ get_instance() -> ConfigManager
++ get(key: str) -> any
+
+
+Relationships
+---------------------------------
+Application --> ConfigManager
+DatabaseService --> ConfigManager
+EmailService --> ConfigManager
+PaymentService --> ConfigManager
